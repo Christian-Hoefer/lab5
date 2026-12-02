@@ -1,0 +1,102 @@
+<%- include("partials/header.ejs") %>
+
+    <body>
+
+        <header class="hero">
+            <div class="container">
+                <h1>Quote Finder</h1>
+                <p class="lead">Search famous quotes by keyword, author, category, or popularity.</p>
+            </div>
+        </header>
+
+        <main class="container my-5">
+            <div class="row g-4">
+
+                <!-- Search by Keyword -->
+                <div class="col-md-6">
+                    <div class="card search-card h-100">
+                        <div class="card-body">
+                            <h2 class="card-title">By Keyword</h2>
+                            <form action="/searchByKeyword">
+                                <label for="keyword" class="form-label">Keyword</label>
+                                <input type="text" id="keyword" name="keyword" class="form-control mb-3"
+                                    placeholder="e.g. life" required>
+                                <button class="btn btn-accent">Search by Keyword</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Author -->
+                <div class="col-md-6">
+                    <div class="card search-card h-100">
+                        <div class="card-body">
+                            <h2 class="card-title">By Author</h2>
+                            <form action="/searchByAuthor">
+                                <label for="authorId" class="form-label">Author</label>
+                                <select id="authorId" name="authorId" class="form-select mb-3">
+                                    <% for (author of authors) { %>
+                                        <option value="<%= author.authorId %>">
+                                            <%= author.firstName %>
+                                                <%= author.lastName %>
+                                        </option>
+                                        <% } %>
+                                </select>
+                                <button class="btn btn-accent">Search by Author</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Category -->
+                <div class="col-md-6">
+                    <div class="card search-card h-100">
+                        <div class="card-body">
+                            <h2 class="card-title">By Category</h2>
+                            <form action="/searchByCategory">
+                                <label for="category" class="form-label">Category</label>
+                                <select id="category" name="category" class="form-select mb-3">
+                                    <% for (c of categories) { %>
+                                        <option value="<%= c.category %>">
+                                            <%= c.category %>
+                                        </option>
+                                        <% } %>
+                                </select>
+                                <button class="btn btn-accent">Search by Category</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Likes -->
+                <div class="col-md-6">
+                    <div class="card search-card h-100">
+                        <div class="card-body">
+                            <h2 class="card-title">By Likes</h2>
+                            <form action="/searchByLikes">
+                                <div class="row g-2 mb-3">
+                                    <div class="col">
+                                        <label for="minLikes" class="form-label">Min</label>
+                                        <input type="number" id="minLikes" name="minLikes" class="form-control" min="0"
+                                            placeholder="0">
+                                    </div>
+                                    <div class="col">
+                                        <label for="maxLikes" class="form-label">Max</label>
+                                        <input type="number" id="maxLikes" name="maxLikes" class="form-control" min="0"
+                                            placeholder="any">
+                                    </div>
+                                </div>
+                                <button class="btn btn-accent">Search by Likes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <%- include("partials/footer.ejs") %>
+
+    </body>
+
+    </html>

@@ -1,0 +1,64 @@
+<%- include("partials/header.ejs") %>
+
+    <body>
+
+        <header class="hero hero-small">
+            <div class="container">
+                <h1>Quotes Found</h1>
+                <p class="lead mb-0">
+                    <%= searchLabel %> &middot; <%= quotes.length %> result<%= quotes.length===1 ? "" : "s" %>
+                </p>
+            </div>
+        </header>
+
+        <main class="container my-5">
+            <a href="/" class="back-link">&larr; New search</a>
+
+            <% if (quotes.length===0) { %>
+                <p class="empty-msg">No quotes matched your search. Try something else.</p>
+                <% } %>
+
+                    <% for (i of quotes) { %>
+                        <blockquote class="quote-card">
+                            <p class="quote-text">&ldquo;<%= i.quote %>&rdquo;</p>
+                            <footer class="quote-meta">
+                                &mdash;
+                                <em>
+                                    <a href="#" class="authorLink" id="<%= i.authorId %>">
+                                        <%= i.firstName %>
+                                            <%= i.lastName %>
+                                    </a>
+                                </em>
+                                <span class="badge rounded-pill tag">
+                                    <%= i.category %>
+                                </span>
+                                <span class="likes">&#9829; <%= i.likes %></span>
+                            </footer>
+                        </blockquote>
+                        <% } %>
+        </main>
+
+        <!-- Modal -->
+        <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Author Information</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="authorInfo"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include("partials/footer.ejs") %>
+
+            <script src="/js/scripts.js"></script>
+    </body>
+
+    </html>
